@@ -35,8 +35,8 @@
       <a class="nav-group" href="get-started/">Get started</a>
       <ul>
         <li><a href="get-started/#setup">Environment Setup</a></li>
-        <li><a href="get-started/#dataset">Dataset</a></li>
-        <li><a href="get-started/#evaluation">Run evaluation</a></li>
+        <li><a href="get-started/#dataset">Dataset &amp; Interface</a></li>
+        <li><a href="get-started/#evaluation">Online Evaluation</a></li>
       </ul>
     </nav>
   </aside>
@@ -48,12 +48,11 @@
       <h1 id="page-title"><span class="paper-title-lead">Beyond Motion Execution:</span> <span class="paper-title-subtitle">Benchmarking Embodied Agents on Wet-Lab Operations and Procedures</span></h1>
       <nav class="hero-links" aria-label="Project links">
         <a class="hero-link" href="get-started/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 10l3 3-3 3M13 16h4"/></svg><span>Get started</span></a>
-        <a class="hero-link" href="https://github.com/InternRobotics/GenManip" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-3.9c.1-1-.3-1.8-.8-2.3 2.7-.3 5.6-1.3 5.6-6A4.7 4.7 0 0 0 18.5 5a4.4 4.4 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6 0C6.6 1.5 5.6 1.8 5.6 1.8a4.4 4.4 0 0 0-.1 3.2 4.7 4.7 0 0 0-1.3 3.8c0 4.7 2.9 5.7 5.6 6-.5.5-.8 1.2-.8 2.3V21M9 18c-3 .9-3-1.5-4-2"/></svg><span>Github</span></a>
-        <a class="hero-link" href="https://genmanip.com/overview" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H11v17H6.5A2.5 2.5 0 0 0 4 21.5zM20 4.5A2.5 2.5 0 0 0 17.5 2H13v17h4.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg><span>Docs</span></a>
+        <a class="hero-link" href="https://internrobotics.shlab.org.cn/eval/evaluation-list" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM12 14v5M8 19h8M7 6H5a2 2 0 0 0 0 4h2M17 6h2a2 2 0 0 1 0 4h-2"/></svg><span>Leaderboard</span></a>
       </nav>
       <figure class="teaser">
-        <a class="teaser-image" href="assets/figures/benchmark-overview.jpg" target="_blank" rel="noopener noreferrer" tabindex="-1"><picture><source srcset="assets/figures/benchmark-overview.webp" type="image/webp"><img src="assets/figures/benchmark-overview.jpg" width="3726" height="1407" alt="Benchmark overview. Four operation families and six zero-shot tasks surround a summary wheel of 14 atomic skills, the dual-arm Lift2, 14 demonstrated tasks, 500 training episodes each, and four generalization settings. The right side shows a titration that scores 0.4 and fails by overshooting, plus capability profiles and success-rate and stage-score summaries for InternW0-Δ, OpenWAM, π0.5, and Qwen+π0.5." decoding="async" fetchpriority="high"></picture></a>
-        <figcaption><span><b>Benchmark overview.</b> Fourteen demonstrated tasks and six zero-shot tasks span four operation families. Stage-wise scoring keeps partial progress visible: the titration example earns a process score of 0.4 and fails because it overshoots the endpoint. The callouts on the right are the earlier four-model summary. Current numbers for InternW0-Δ, OpenWAM, and π0.5 are in Results.</span><a href="assets/figures/benchmark-overview.jpg" target="_blank" rel="noopener noreferrer">Open full figure <span aria-hidden="true">↗</span></a></figcaption>
+        <a class="teaser-image" href="assets/figures/benchmark-overview.jpg?v=15" target="_blank" rel="noopener noreferrer" tabindex="-1"><picture><source srcset="assets/figures/benchmark-overview.webp?v=15" type="image/webp"><img src="assets/figures/benchmark-overview.jpg?v=15" width="3450" height="1304" alt="Overview of WET-OP Bench. Fourteen demonstrated tasks and six zero-shot protocols span four laboratory-operation families and are annotated by horizon, spatial precision, quantitative-target, and reaction-observation requirements." decoding="async" fetchpriority="high"></picture></a>
+        <figcaption><span>Overview of <b>WET-OP Bench</b>. Fourteen demonstrated tasks and six zero-shot protocols span four laboratory-operation families and are annotated by horizon, spatial precision, quantitative-target, and reaction-observation requirements. The benchmark combines controlled within-task variations with cross-task zero-shot evaluation, while stage-wise scoring distinguishes partial procedural progress from experimentally valid completion.</span><a href="assets/figures/benchmark-overview.jpg?v=15" target="_blank" rel="noopener noreferrer">Open full figure <span aria-hidden="true">↗</span></a></figcaption>
       </figure>
     </div>
 
@@ -137,245 +136,49 @@
 
     <section id="results" class="page-section results shell" aria-labelledby="results-heading">
       <h2 id="results-heading">Results</h2>
-      <h3>Capability profile</h3>
-      <div class="radar-wrap">
-        <div class="radar-card">
-<svg font-family="Inter, Segoe UI, Arial, sans-serif" class="capability-radar" viewBox="0 0 720 620" role="img" aria-labelledby="radar-title radar-desc">
-<title id="radar-title">Capability profile radar</title>
-<desc id="radar-desc">Success rate for InternW0-Δ, OpenWAM, and π0.5 across horizon, precision, quantitative-target, and reaction-observation bins.</desc>
-<polygon points="360.0,229.3 396.8,241.3 419.6,272.6 419.6,311.4 396.8,342.7 360.0,354.7 323.2,342.7 300.4,311.4 300.4,272.6 323.2,241.3" fill="none" stroke="#e3e9f1" stroke-width="1"/>
-<text x="366.0" y="225.3" fill="#8aa0b8" font-size="12">20%</text>
-<polygon points="360.0,166.7 433.7,190.6 479.2,253.3 479.2,330.7 433.7,393.4 360.0,417.3 286.3,393.4 240.8,330.7 240.8,253.3 286.3,190.6" fill="none" stroke="#e3e9f1" stroke-width="1"/>
-<text x="366.0" y="162.7" fill="#8aa0b8" font-size="12">40%</text>
-<polygon points="360.0,104.0 470.5,139.9 538.8,233.9 538.8,350.1 470.5,444.1 360.0,480.0 249.5,444.1 181.2,350.1 181.2,233.9 249.5,139.9" fill="none" stroke="#e3e9f1" stroke-width="1"/>
-<text x="366.0" y="100.0" fill="#8aa0b8" font-size="12">60%</text>
-<line x1="360" y1="292" x2="360.0" y2="104.0" stroke="#e3e9f1" stroke-width="1"/>
-<line x1="360" y1="292" x2="470.5" y2="139.9" stroke="#e3e9f1" stroke-width="1"/>
-<line x1="360" y1="292" x2="538.8" y2="233.9" stroke="#e3e9f1" stroke-width="1"/>
-<line x1="360" y1="292" x2="538.8" y2="350.1" stroke="#e3e9f1" stroke-width="1"/>
-<line x1="360" y1="292" x2="470.5" y2="444.1" stroke="#e3e9f1" stroke-width="1"/>
-<line x1="360" y1="292" x2="360.0" y2="480.0" stroke="#e3e9f1" stroke-width="1"/>
-<line x1="360" y1="292" x2="249.5" y2="444.1" stroke="#e3e9f1" stroke-width="1"/>
-<line x1="360" y1="292" x2="181.2" y2="350.1" stroke="#e3e9f1" stroke-width="1"/>
-<line x1="360" y1="292" x2="181.2" y2="233.9" stroke="#e3e9f1" stroke-width="1"/>
-<line x1="360" y1="292" x2="249.5" y2="139.9" stroke="#e3e9f1" stroke-width="1"/>
-<polygon points="360.0,130.0 427.8,198.7 420.2,272.4 500.4,337.6 429.8,388.1 360.0,355.3 292.4,385.0 354.9,293.6 242.0,253.7 333.8,256.0" fill="#235ccd" fill-opacity="0.12" stroke="#235ccd" stroke-width="2.4" stroke-linejoin="round"/>
-<polygon points="360.0,188.9 409.5,223.8 394.9,280.7 475.6,329.6 405.7,354.9 360.0,332.4 313.8,355.6 357.6,292.8 272.1,263.4 358.0,289.2" fill="#e07a2f" fill-opacity="0.12" stroke="#e07a2f" stroke-width="2.4" stroke-linejoin="round"/>
-<polygon points="360.0,144.4 399.2,238.0 426.5,270.4 474.1,329.1 405.9,355.1 360.0,352.8 309.9,360.9 360.0,292.0 272.1,263.4 342.7,268.2" fill="#1c9b86" fill-opacity="0.12" stroke="#1c9b86" stroke-width="2.4" stroke-linejoin="round"/>
-<circle cx="360.0" cy="130.0" r="3.2" fill="#235ccd"/>
-<circle cx="427.8" cy="198.7" r="3.2" fill="#235ccd"/>
-<circle cx="420.2" cy="272.4" r="3.2" fill="#235ccd"/>
-<circle cx="500.4" cy="337.6" r="3.2" fill="#235ccd"/>
-<circle cx="429.8" cy="388.1" r="3.2" fill="#235ccd"/>
-<circle cx="360.0" cy="355.3" r="3.2" fill="#235ccd"/>
-<circle cx="292.4" cy="385.0" r="3.2" fill="#235ccd"/>
-<circle cx="354.9" cy="293.6" r="3.2" fill="#235ccd"/>
-<circle cx="242.0" cy="253.7" r="3.2" fill="#235ccd"/>
-<circle cx="333.8" cy="256.0" r="3.2" fill="#235ccd"/>
-<circle cx="360.0" cy="188.9" r="3.2" fill="#e07a2f"/>
-<circle cx="409.5" cy="223.8" r="3.2" fill="#e07a2f"/>
-<circle cx="394.9" cy="280.7" r="3.2" fill="#e07a2f"/>
-<circle cx="475.6" cy="329.6" r="3.2" fill="#e07a2f"/>
-<circle cx="405.7" cy="354.9" r="3.2" fill="#e07a2f"/>
-<circle cx="360.0" cy="332.4" r="3.2" fill="#e07a2f"/>
-<circle cx="313.8" cy="355.6" r="3.2" fill="#e07a2f"/>
-<circle cx="357.6" cy="292.8" r="3.2" fill="#e07a2f"/>
-<circle cx="272.1" cy="263.4" r="3.2" fill="#e07a2f"/>
-<circle cx="358.0" cy="289.2" r="3.2" fill="#e07a2f"/>
-<circle cx="360.0" cy="144.4" r="3.2" fill="#1c9b86"/>
-<circle cx="399.2" cy="238.0" r="3.2" fill="#1c9b86"/>
-<circle cx="426.5" cy="270.4" r="3.2" fill="#1c9b86"/>
-<circle cx="474.1" cy="329.1" r="3.2" fill="#1c9b86"/>
-<circle cx="405.9" cy="355.1" r="3.2" fill="#1c9b86"/>
-<circle cx="360.0" cy="352.8" r="3.2" fill="#1c9b86"/>
-<circle cx="309.9" cy="360.9" r="3.2" fill="#1c9b86"/>
-<circle cx="360.0" cy="292.0" r="3.2" fill="#1c9b86"/>
-<circle cx="272.1" cy="263.4" r="3.2" fill="#1c9b86"/>
-<circle cx="342.7" cy="268.2" r="3.2" fill="#1c9b86"/>
-<text x="360.0" y="68.0" text-anchor="middle" fill="#15243a" font-size="14" font-weight="700">Horizon</text>
-<text x="360.0" y="84.0" text-anchor="middle" fill="#55677c" font-size="13">short</text>
-<text x="491.7" y="110.8" text-anchor="start" fill="#15243a" font-size="14" font-weight="700">Horizon</text>
-<text x="491.7" y="126.8" text-anchor="start" fill="#55677c" font-size="13">medium</text>
-<text x="573.0" y="222.8" text-anchor="start" fill="#15243a" font-size="14" font-weight="700">Horizon</text>
-<text x="573.0" y="238.8" text-anchor="start" fill="#55677c" font-size="13">long</text>
-<text x="573.0" y="361.2" text-anchor="start" fill="#15243a" font-size="14" font-weight="700">Precision</text>
-<text x="573.0" y="377.2" text-anchor="start" fill="#55677c" font-size="13">low</text>
-<text x="491.7" y="473.2" text-anchor="start" fill="#15243a" font-size="14" font-weight="700">Precision</text>
-<text x="491.7" y="489.2" text-anchor="start" fill="#55677c" font-size="13">medium</text>
-<text x="360.0" y="516.0" text-anchor="middle" fill="#15243a" font-size="14" font-weight="700">Precision</text>
-<text x="360.0" y="532.0" text-anchor="middle" fill="#55677c" font-size="13">high</text>
-<text x="228.3" y="473.2" text-anchor="end" fill="#15243a" font-size="14" font-weight="700">Quant.</text>
-<text x="228.3" y="489.2" text-anchor="end" fill="#55677c" font-size="13">no</text>
-<text x="147.0" y="361.2" text-anchor="end" fill="#15243a" font-size="14" font-weight="700">Quant.</text>
-<text x="147.0" y="377.2" text-anchor="end" fill="#55677c" font-size="13">yes</text>
-<text x="147.0" y="222.8" text-anchor="end" fill="#15243a" font-size="14" font-weight="700">React.</text>
-<text x="147.0" y="238.8" text-anchor="end" fill="#55677c" font-size="13">no</text>
-<text x="228.3" y="110.8" text-anchor="end" fill="#15243a" font-size="14" font-weight="700">React.</text>
-<text x="228.3" y="126.8" text-anchor="end" fill="#55677c" font-size="13">yes</text>
-<g transform="translate(160,568)">
-<line x1="0" y1="8" x2="28" y2="8" stroke="#235ccd" stroke-width="3" stroke-linecap="round"/>
-<circle cx="14" cy="8" r="3.2" fill="#235ccd"/>
-<text x="36" y="13" fill="#15243a" font-size="14" font-weight="600">InternW0-Δ</text>
-<line x1="180" y1="8" x2="208" y2="8" stroke="#e07a2f" stroke-width="3" stroke-linecap="round"/>
-<circle cx="194" cy="8" r="3.2" fill="#e07a2f"/>
-<text x="216" y="13" fill="#15243a" font-size="14" font-weight="600">OpenWAM</text>
-<line x1="340" y1="8" x2="368" y2="8" stroke="#1c9b86" stroke-width="3" stroke-linecap="round"/>
-<circle cx="354" cy="8" r="3.2" fill="#1c9b86"/>
-<text x="376" y="13" fill="#15243a" font-size="14" font-weight="600">π0.5</text>
-</g></svg>
-        </div>
-        <div class="details-scroll" role="region" aria-label="Capability profile success rates" tabindex="0">
-          <table class="details-table results-table radar-table">
-            <caption class="sr-only">Success rate for each capability bin. Bold marks the highest value in that row.</caption>
+      <figure class="results-figure">
+        <div class="details-scroll" role="region" aria-label="Table 3, benchmark evaluation" tabindex="0">
+          <table class="details-table results-table results-main">
+            <caption class="sr-only">Table 3. Benchmark evaluation across demonstrated operation families, held-out zero-shot tasks, and all 20 tasks.</caption>
             <thead>
-              <tr><th scope="col">Bin</th><th scope="col">Tasks</th><th scope="col">InternW0-Δ</th><th scope="col">OpenWAM</th><th scope="col">π0.5</th></tr>
+              <tr>
+                <th scope="col" rowspan="3">Model</th>
+                <th scope="colgroup" colspan="10">Demonstrated Tasks (14 tasks, all settings)</th>
+                <th scope="colgroup" colspan="2">Zero-Shot (6)</th>
+                <th scope="colgroup" colspan="2">All Tasks (20)</th>
+              </tr>
+              <tr>
+                <th scope="colgroup" colspan="2">HP (3)</th>
+                <th scope="colgroup" colspan="2">TM (4)</th>
+                <th scope="colgroup" colspan="2">IO (4)</th>
+                <th scope="colgroup" colspan="2">MD (3)</th>
+                <th scope="colgroup" colspan="2">Demo All (14)</th>
+                <th scope="colgroup" colspan="2">ZS All (6)</th>
+                <th scope="colgroup" colspan="2">Overall (20)</th>
+              </tr>
+              <tr>
+                <th scope="col">SR</th><th scope="col">Score</th>
+                <th scope="col">SR</th><th scope="col">Score</th>
+                <th scope="col">SR</th><th scope="col">Score</th>
+                <th scope="col">SR</th><th scope="col">Score</th>
+                <th scope="col">SR</th><th scope="col">Score</th>
+                <th scope="col">SR</th><th scope="col">Score</th>
+                <th scope="col">SR</th><th scope="col">Score</th>
+              </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Horizon short</th><td>2</td><td class="best">51.7</td><td>32.9</td><td>47.1</td></tr>
-              <tr><th scope="row">Horizon medium</th><td>8</td><td class="best">36.8</td><td>26.9</td><td>21.3</td></tr>
-              <tr><th scope="row">Horizon long</th><td>4</td><td>20.2</td><td>11.7</td><td class="best">22.3</td></tr>
-              <tr><th scope="row">Precision low</th><td>2</td><td class="best">47.1</td><td>38.8</td><td>38.3</td></tr>
-              <tr><th scope="row">Precision medium</th><td>8</td><td class="best">37.9</td><td>24.8</td><td>24.9</td></tr>
-              <tr><th scope="row">Precision high</th><td>4</td><td class="best">20.2</td><td>12.9</td><td>19.4</td></tr>
-              <tr><th scope="row">Quant. no</th><td>13</td><td class="best">36.7</td><td>25.1</td><td>27.2</td></tr>
-              <tr><th scope="row">Quant. yes</th><td>1</td><td class="best">1.7</td><td>0.8</td><td>0.0</td></tr>
-              <tr><th scope="row">React. no</th><td>11</td><td class="best">39.6</td><td>29.5</td><td>29.5</td></tr>
-              <tr><th scope="row">React. yes</th><td>3</td><td class="best">14.2</td><td>1.1</td><td>9.4</td></tr>
+              <tr><th scope="row">π<sub>0.5</sub></th><td>48.1</td><td class="best">67.4</td><td>3.8</td><td>23.1</td><td>32.9</td><td>75.5</td><td>20.8</td><td class="best">39.7</td><td>25.2</td><td>51.1</td><td>0.0</td><td>13.7</td><td>17.7</td><td>39.9</td></tr>
+              <tr><th scope="row">OpenWAM</th><td>51.7</td><td>65.7</td><td>10.0</td><td>45.4</td><td>25.4</td><td>76.1</td><td>10.3</td><td>33.3</td><td>23.4</td><td>55.9</td><td>0.3</td><td>12.7</td><td>16.5</td><td>42.9</td></tr>
+              <tr><th scope="row">InternW0-Δ</th><td class="best">55.0</td><td>65.7</td><td class="best">19.6</td><td class="best">51.4</td><td class="best">42.1</td><td class="best">83.5</td><td class="best">22.2</td><td>37.6</td><td class="best">34.2</td><td class="best">60.7</td><td class="best">0.8</td><td class="best">15.5</td><td class="best">24.2</td><td class="best">47.1</td></tr>
             </tbody>
           </table>
         </div>
-      </div>
-      <p class="details-note">Success rate (%) on the 14 demonstrated tasks. Each spoke is the unweighted mean of the tasks in that bin. Quant. yes is task 14 only. React. yes is tasks 03, 07, and 13.</p>
-
-      <p class="details-lead">Task success stays below the stage score for every model. On the 14 demonstrated tasks, InternW0-Δ reaches 34.2 ± 0.4% success and a stage score of 60.7 ± 0.5, ahead of π0.5 (25.2 ± 1.6% and 51.1 ± 0.1) and OpenWAM (23.4 ± 0.5% and 55.9 ± 0.9). Across all 20 tasks, InternW0-Δ reaches 24.2 ± 0.4% and 47.1 ± 0.5, compared with 17.7 ± 1.1% and 39.9 ± 0.1 for π0.5 and 16.5 ± 0.3% and 42.9 ± 0.6 for OpenWAM.</p>
-      <div class="details-scroll" role="region" aria-label="Results by operation family" tabindex="0">
-        <table class="details-table results-table results-main">
-          <caption class="sr-only">Success rate and stage score by operation family, for demonstrated tasks, zero-shot tasks, and all 20 tasks.</caption>
-          <thead>
-            <tr>
-              <th scope="col" rowspan="2">Model</th>
-              <th scope="colgroup" colspan="2">HP (3)</th>
-              <th scope="colgroup" colspan="2">TM (4)</th>
-              <th scope="colgroup" colspan="2">IO (4)</th>
-              <th scope="colgroup" colspan="2">MD (3)</th>
-              <th scope="colgroup" colspan="2">Demo (14)</th>
-              <th scope="colgroup" colspan="2">Zero-shot (6)</th>
-              <th scope="colgroup" colspan="2">All (20)</th>
-            </tr>
-            <tr>
-              <th scope="col">SR</th><th scope="col">Score</th>
-              <th scope="col">SR</th><th scope="col">Score</th>
-              <th scope="col">SR</th><th scope="col">Score</th>
-              <th scope="col">SR</th><th scope="col">Score</th>
-              <th scope="col">SR</th><th scope="col">Score</th>
-              <th scope="col">SR</th><th scope="col">Score</th>
-              <th scope="col">SR</th><th scope="col">Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">π0.5</th><td>48.1</td><td class="best">67.4</td><td>3.8</td><td>23.1</td><td>32.9</td><td>75.5</td><td>20.8</td><td class="best">39.7</td><td>25.2</td><td>51.1</td><td>0.0</td><td>13.7</td><td>17.7</td><td>39.9</td></tr>
-            <tr><th scope="row">OpenWAM</th><td>51.7</td><td>65.7</td><td>10.0</td><td>45.4</td><td>25.4</td><td>76.1</td><td>10.3</td><td>33.3</td><td>23.4</td><td>55.9</td><td>0.3</td><td>12.7</td><td>16.5</td><td>42.9</td></tr>
-            <tr><th scope="row">InternW0-Δ</th><td class="best">55.0</td><td>65.7</td><td class="best">19.6</td><td class="best">51.4</td><td class="best">42.1</td><td class="best">83.5</td><td class="best">22.2</td><td>37.6</td><td class="best">34.2</td><td class="best">60.7</td><td class="best">0.8</td><td class="best">15.5</td><td class="best">24.2</td><td class="best">47.1</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="details-note">Success rate (SR, %) and stage score (0–100). Family, demonstrated, and zero-shot columns are unweighted means of the tasks in that group. All (20) is the task-balanced mean. π0.5, OpenWAM, and InternW0-Δ are each fine-tuned for 100k steps on the 14 demonstrated tasks, with global batch size 256. The ± values are the standard deviation over three runs of 680 episodes. 153 scenes use revised instructions and were re-run; the other 527 scenes are unchanged and are spliced in from the previous three runs. Bold marks the best value in a column.</p>
-      <p class="details-note">On the 153 revised-instruction scenes, the stage score moves from 23.7 to 23.4 ± 0.3 for π0.5, from 39.2 to 41.8 ± 1.0 for OpenWAM, and from 48.4 to 49.2 ± 0.1 for InternW0-Δ. Success rate on that subset moves from 6.5% to 6.8%, from 9.4% to 12.0%, and from 22.2% to 20.7%. Weighted by scene instead of by task, the 680-scene stage scores are 44.5 ± 0.1 for π0.5 (SR 20.8%), 48.3 ± 0.7 for OpenWAM (SR 19.3%), and 52.7 ± 0.5 for InternW0-Δ (SR 28.3%).</p>
-
-      <h3>Atomic-skill pass rate</h3>
-      <div class="details-scroll" role="region" aria-label="Atomic skill pass rates" tabindex="0">
-        <table class="details-table results-table">
-          <caption class="sr-only">Occurrence-level atomic-skill pass rate on the 14 demonstrated tasks. Bold marks the highest value in that row.</caption>
-          <thead>
-            <tr><th scope="col">Skill</th><th scope="col">InternW0-Δ</th><th scope="col">OpenWAM</th><th scope="col">π0.5</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Scoop</th><td class="best">37.9</td><td>30.8</td><td>1.1</td></tr>
-            <tr><th scope="row">Grasp</th><td class="best">81.2</td><td>80.5</td><td>77.2</td></tr>
-            <tr><th scope="row">Pick</th><td class="best">82.6</td><td>82.5</td><td>77.8</td></tr>
-            <tr><th scope="row">Place</th><td>76.8</td><td>72.6</td><td class="best">79.0</td></tr>
-            <tr><th scope="row">Pour</th><td>71.2</td><td class="best">71.3</td><td>47.9</td></tr>
-            <tr><th scope="row">Stir</th><td class="best">32.6</td><td>25.7</td><td>30.7</td></tr>
-            <tr><th scope="row">Press</th><td class="best">96.2</td><td>92.6</td><td>94.9</td></tr>
-            <tr><th scope="row">Pull</th><td class="best">100.0</td><td class="best">100.0</td><td class="best">100.0</td></tr>
-            <tr><th scope="row">Push</th><td class="best">100.0</td><td>94.7</td><td>86.2</td></tr>
-            <tr><th scope="row">Insert</th><td class="best">56.1</td><td>42.3</td><td>39.5</td></tr>
-            <tr><th scope="row">Turn</th><td>57.0</td><td>36.2</td><td class="best">58.6</td></tr>
-            <tr><th scope="row">Handover</th><td class="best">96.6</td><td>84.6</td><td>95.7</td></tr>
-            <tr><th scope="row">Align</th><td>61.9</td><td class="best">65.9</td><td>50.6</td></tr>
-            <tr><th scope="row">Shake</th><td class="best">77.3</td><td>69.4</td><td>—</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="details-note">Occurrence-level pass rate (%) on the 14 demonstrated tasks, counted over stages the policy reached. A dash means that model never reached the skill. π0.5 has no reached shake stages in these runs.</p>
-
-      <h3>Closed-loop checks</h3>
-      <p class="details-lead">Three extra checks sit outside the 680-scene leaderboard. Each cell is one run of 20 episodes. B1 shows or hides the titration color change and moves the accepted volume window to early (10 mL), nominal (15 mL), or late (20 mL). B2 leaves the balance display on or blanks it during solid weighing. B3 counts jumps in the fixed-weight weighing readout.</p>
-      <div class="details-scroll" role="region" aria-label="Titration color ablation" tabindex="0">
-        <table class="details-table results-table">
-          <caption class="sr-only">Titration color ablation. Each model has success rate, stage score, and mean dispensed volume.</caption>
-          <thead>
-            <tr>
-              <th scope="col" rowspan="2">Window</th>
-              <th scope="col" rowspan="2">Color</th>
-              <th scope="colgroup" colspan="3">π0.5</th>
-              <th scope="colgroup" colspan="3">OpenWAM</th>
-              <th scope="colgroup" colspan="3">InternW0-Δ</th>
-            </tr>
-            <tr>
-              <th scope="col">SR</th><th scope="col">Score</th><th scope="col">mL</th>
-              <th scope="col">SR</th><th scope="col">Score</th><th scope="col">mL</th>
-              <th scope="col">SR</th><th scope="col">Score</th><th scope="col">mL</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Early</th><td>On</td><td>30.0</td><td>46.0</td><td>14.6</td><td>10.0</td><td>33.0</td><td>19.9</td><td>30.0</td><td>46.0</td><td>13.9</td></tr>
-            <tr><th scope="row">Early</th><td>Off</td><td>0.0</td><td>19.0</td><td>21.4</td><td>5.0</td><td>33.0</td><td>18.5</td><td>0.0</td><td>26.0</td><td>19.9</td></tr>
-            <tr><th scope="row">Nominal</th><td>On</td><td>25.0</td><td>44.0</td><td>19.5</td><td>0.0</td><td>25.0</td><td>20.6</td><td>20.0</td><td>42.0</td><td>16.1</td></tr>
-            <tr><th scope="row">Nominal</th><td>Off</td><td>5.0</td><td>23.0</td><td>22.1</td><td>0.0</td><td>27.0</td><td>18.6</td><td>5.0</td><td>32.0</td><td>19.0</td></tr>
-            <tr><th scope="row">Late</th><td>On</td><td>20.0</td><td>41.0</td><td>19.9</td><td>0.0</td><td>27.0</td><td>20.5</td><td>15.0</td><td>38.0</td><td>20.1</td></tr>
-            <tr><th scope="row">Late</th><td>Off</td><td>0.0</td><td>22.0</td><td>24.1</td><td>0.0</td><td>25.0</td><td>20.8</td><td>5.0</td><td>29.0</td><td>20.3</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="details-note">B1, task 13 titration. SR is success rate (%), score is the stage score (0–100), and mL is the mean dispensed volume. At the nominal window the overshoot rate is 65% with color on and 85% with color off for π0.5, 80% and 60% for OpenWAM, and 35% and 65% for InternW0-Δ.</p>
-      <div class="details-scroll" role="region" aria-label="Balance display ablation" tabindex="0">
-        <table class="details-table results-table">
-          <caption class="sr-only">Balance display ablation for solid weighing.</caption>
-          <thead>
-            <tr>
-              <th scope="col" rowspan="2">Display</th>
-              <th scope="colgroup" colspan="3">π0.5</th>
-              <th scope="colgroup" colspan="3">OpenWAM</th>
-              <th scope="colgroup" colspan="3">InternW0-Δ</th>
-            </tr>
-            <tr>
-              <th scope="col">SR</th><th scope="col">Score</th><th scope="col">Net g</th>
-              <th scope="col">SR</th><th scope="col">Score</th><th scope="col">Net g</th>
-              <th scope="col">SR</th><th scope="col">Score</th><th scope="col">Net g</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">On</th><td>45.0</td><td>54.0</td><td>5.5</td><td>30.0</td><td>42.5</td><td>11.5</td><td>30.0</td><td>47.5</td><td>−1.3</td></tr>
-            <tr><th scope="row">Blank</th><td>5.0</td><td>23.5</td><td>9.0</td><td>25.0</td><td>33.0</td><td>34.0</td><td>30.0</td><td>35.5</td><td>−1.2</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="details-note">B2, task 12 whole-sample solid weighing. Net g is the mean final net mass on the balance.</p>
-      <div class="details-scroll" role="region" aria-label="Readout stability audit" tabindex="0">
-        <table class="details-table results-table">
-          <caption class="sr-only">Fixed-weight weighing readout stability.</caption>
-          <thead>
-            <tr><th scope="col">Model</th><th scope="col">SR</th><th scope="col">Score</th><th scope="col">Jumps ≥ 0.05 g</th><th scope="col">Readout changes</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">π0.5</th><td>0.0</td><td>30.5</td><td>8.7</td><td>15.2</td></tr>
-            <tr><th scope="row">OpenWAM</th><td>5.0</td><td>48.0</td><td>9.5</td><td>20.4</td></tr>
-            <tr><th scope="row">InternW0-Δ</th><td>0.0</td><td>16.5</td><td>3.0</td><td>11.4</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="details-note">B3, task 14 fixed-weight weighing. Jumps and readout changes are means per episode.</p>
+        <figcaption><span>Benchmark evaluation across demonstrated operation families, held-out zero-shot tasks, and all 20 tasks: success rate (SR, %) and stage score (0–100).</span></figcaption>
+      </figure>
+      <figure class="results-figure">
+        <img src="assets/figures/capability-radars.png?v=15" width="1756" height="703" alt="Figure 4. Capability analysis for InternW0-Δ, OpenWAM, and π0.5. Panel (a) is success rate across horizon, precision, quantitative-target, and reaction-observation groups. Panel (b) is the atomic-skill pass rate.">
+        <figcaption><span>Capability analysis across all within-task generalization settings of the 14 demonstrated tasks for InternW0-Δ, OpenWAM, and π<sub>0.5</sub>: <b>(a)</b> SR (%) across horizon, precision, quantitative-target, and reaction-observation groups; <b>(b)</b> occurrence-level atomic-skill pass rate (%) over reached stages.</span></figcaption>
+      </figure>
     </section>
 
   <footer class="shell footer"><span>Beyond Motion Execution</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
